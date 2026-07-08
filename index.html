@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>从电影《钱学森》走近“两弹一星”精神</title>
+  <style>
+    :root {
+      --ink: #17283b;
+      --muted: #5a6b78;
+      --paper: #fff8ea;
+      --blue: #2264a3;
+      --deep: #10253d;
+      --cyan: #4fc3cf;
+      --gold: #f5b642;
+      --orange: #e96f3d;
+      --green: #3b936c;
+      --rose: #c8576d;
+      --line: rgba(23, 40, 59, 0.13);
+      --card: rgba(255, 255, 255, 0.88);
+      --radius: 8px;
+      --shadow: 0 22px 50px rgba(20, 40, 63, 0.22);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #0d2137;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(79, 195, 207, 0.35), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(245, 182, 66, 0.22), transparent 24%),
+        linear-gradient(135deg, #0d2137 0%, #205174 55%, #f2c36b 100%);
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .deck-shell {
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      padding: 12px;
+    }
+
+    .deck {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 2.6vh;
+      padding: 5vh 5.2vw 5vh;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(3rem);
+      transition: opacity 360ms ease, transform 520ms ease;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(245, 182, 66, 0.20), transparent 24%),
+        linear-gradient(135deg, #fff9ed 0%, #eef9fb 58%, #fff5db 100%);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide.dark {
+      color: #fff9ed;
+      background:
+        radial-gradient(circle at 24% 18%, rgba(79, 195, 207, 0.25), transparent 26%),
+        radial-gradient(circle at 82% 28%, rgba(245, 182, 66, 0.18), transparent 25%),
+        linear-gradient(135deg, #08182a 0%, #123a5d 56%, #2b638b 100%);
+    }
+
+    .slide.greenish {
+      background:
+        radial-gradient(circle at 14% 84%, rgba(59, 147, 108, 0.20), transparent 24%),
+        linear-gradient(135deg, #f9fbf4 0%, #eff9fb 48%, #fff2dc 100%);
+    }
+
+    .stars::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.96) 0 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(255,225,151,0.92) 0 1px, transparent 1.7px);
+      background-size: 58px 58px, 96px 96px;
+      background-position: 8px 18px, 42px 24px;
+      opacity: 0.42;
+      animation: starDrift 24s linear infinite;
+    }
+
+    @keyframes starDrift {
+      to { background-position: 66px 76px, 138px 120px; }
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--blue);
+      font-size: 0.95rem;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(25, 48, 74, 0.09);
+    }
+
+    .dark .eyebrow {
+      color: #fff0be;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+    }
+
+    .page-num {
+      color: rgba(23, 40, 59, 0.56);
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    .dark .page-num { color: rgba(255, 249, 237, 0.70); }
+
+    .main {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 4vw;
+      min-height: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .main.reverse { grid-template-columns: 1.15fr 0.85fr; }
+
+    .main.center {
+      grid-template-columns: 1fr;
+      text-align: center;
+      align-content: center;
+      gap: 2vh;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 12ch;
+      color: #fff8e4;
+      font-size: clamp(3.2rem, 8.8vh, 6rem);
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      max-width: 11ch;
+      font-size: clamp(2.55rem, 7vh, 4.7rem);
+    }
+
+    .center h2 {
+      max-width: 18ch;
+      margin-inline: auto;
+    }
+
+    .lead {
+      margin: 1.1rem 0 0;
+      max-width: 28rem;
+      color: var(--muted);
+      font-size: clamp(1.15rem, 2.5vh, 1.7rem);
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .dark .lead { color: rgba(255, 249, 237, 0.88); }
+    .center .lead { margin-inline: auto; }
+
+    .fact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .fact-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.65rem;
+      padding: 0.52rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      color: var(--blue);
+      font-size: 1rem;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(25, 48, 74, 0.08);
+    }
+
+    .dark .fact-chip {
+      color: #fff1bf;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.20);
+    }
+
+    .photo-frame {
+      width: 100%;
+      min-height: 44vh;
+      position: relative;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      box-shadow: 0 18px 42px rgba(24, 47, 74, 0.17);
+    }
+
+    .photo-frame.hero {
+      min-height: 53vh;
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.02) contrast(1.04);
+    }
+
+    .photo-frame.contain img {
+      object-fit: contain;
+      padding: 1.4rem;
+      background: #eef3f0;
+    }
+
+    .photo-caption {
+      padding: 0.62rem 0.82rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.88);
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      line-height: 1.28;
+      font-weight: 750;
+    }
+
+    .dark .photo-caption {
+      color: rgba(255, 249, 237, 0.82);
+      background: rgba(11, 27, 46, 0.70);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .image-pair,
+    .image-trio {
+      display: grid;
+      gap: 0.9rem;
+      width: 100%;
+    }
+
+    .image-pair { grid-template-columns: repeat(2, 1fr); }
+    .image-trio { grid-template-columns: repeat(3, 1fr); }
+
+    .image-pair .photo-frame,
+    .image-trio .photo-frame {
+      min-height: 32vh;
+    }
+
+    .mini-photo-title {
+      position: absolute;
+      top: 0.72rem;
+      left: 0.72rem;
+      padding: 0.35rem 0.56rem;
+      border-radius: 999px;
+      background: rgba(255, 248, 226, 0.92);
+      color: var(--deep);
+      font-size: 0.85rem;
+      font-weight: 950;
+      box-shadow: 0 6px 18px rgba(24, 47, 74, 0.16);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.7rem;
+      width: 100%;
+      margin-top: 1.4rem;
+    }
+
+    .time-card {
+      min-height: 7.2rem;
+      display: grid;
+      align-content: center;
+      gap: 0.35rem;
+      padding: 0.8rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(24, 47, 74, 0.10);
+      text-align: left;
+    }
+
+    .time-card b {
+      color: var(--orange);
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .time-card span {
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .concept-card {
+      min-height: 17rem;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 26px rgba(24, 47, 74, 0.12);
+      text-align: left;
+    }
+
+    .concept-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .concept-card.contain img {
+      object-fit: contain;
+      padding: 1.2rem;
+      background: #eff5f6;
+    }
+
+    .concept-text {
+      padding: 0.85rem;
+    }
+
+    .concept-text b {
+      display: block;
+      color: var(--blue);
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .concept-text span {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.28;
+      font-weight: 760;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.82rem;
+      margin-top: 1.25rem;
+    }
+
+    .role {
+      min-height: 4.8rem;
+      display: grid;
+      place-items: center;
+      padding: 0.6rem;
+      border-radius: var(--radius);
+      color: #fff;
+      background: var(--blue);
+      font-size: 1.3rem;
+      line-height: 1.1;
+      font-weight: 950;
+      box-shadow: 0 10px 24px rgba(24, 47, 74, 0.13);
+    }
+
+    .role:nth-child(2) { background: var(--green); }
+    .role:nth-child(3) { background: var(--orange); }
+    .role:nth-child(4) { background: #6076ad; }
+    .role:nth-child(5) { background: #a05f8f; }
+    .role:nth-child(6) { background: #798d3e; }
+
+    .task-list {
+      display: grid;
+      gap: 0.9rem;
+      width: min(58rem, 100%);
+      margin: 1.4rem auto 0;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 0.9rem;
+      min-height: 4.7rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(24, 47, 74, 0.10);
+      text-align: left;
+      font-size: 1.5rem;
+      font-weight: 950;
+    }
+
+    .task b {
+      width: 2.45rem;
+      height: 2.45rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--deep);
+      font-size: 1.05rem;
+    }
+
+    .rocket-art {
+      position: absolute;
+      right: 4vw;
+      bottom: 10vh;
+      width: 10rem;
+      transform: rotate(-22deg);
+      filter: drop-shadow(0 18px 18px rgba(0,0,0,0.22));
+      animation: rocketFloat 3.8s ease-in-out infinite;
+    }
+
+    @keyframes rocketFloat {
+      0%, 100% { transform: translateY(0) rotate(-22deg); }
+      50% { transform: translateY(-0.75rem) rotate(-22deg); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    @media (max-height: 720px) {
+      .slide { gap: 2vh; padding-top: 4.2vh; padding-bottom: 4.2vh; }
+      h1 { font-size: clamp(2.7rem, 8vh, 5rem); }
+      h2 { font-size: clamp(2.15rem, 6.4vh, 4rem); }
+      .photo-frame { min-height: 40vh; }
+      .photo-frame.hero { min-height: 49vh; }
+      .concept-card { min-height: 14rem; }
+      .task { min-height: 4rem; font-size: 1.25rem; }
+    }
+
+    @media (max-width: 860px) {
+      html, body { overflow: auto; }
+      .deck-shell {
+        width: 100vw;
+        height: calc(100vw * 9 / 16);
+        min-height: 100vh;
+        padding: 0;
+      }
+      .deck { border-radius: 0; }
+      .slide { padding: 1rem; gap: 0.65rem; }
+      .main,
+      .main.reverse {
+        grid-template-columns: 1fr;
+        gap: 0.7rem;
+      }
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.85rem; }
+      .lead { font-size: 0.9rem; margin-top: 0.5rem; }
+      .eyebrow, .page-num, .fact-chip { font-size: 0.68rem; }
+      .fact-chip { min-height: 1.8rem; padding: 0.32rem 0.48rem; }
+      .photo-frame, .photo-frame.hero { min-height: 20vh; }
+      .photo-caption { font-size: 0.56rem; padding: 0.34rem 0.42rem; }
+      .image-pair, .image-trio, .concept-grid, .role-grid, .timeline { grid-template-columns: 1fr; gap: 0.45rem; }
+      .image-pair .photo-frame, .image-trio .photo-frame { min-height: 16vh; }
+      .concept-card { min-height: 8rem; }
+      .concept-text b { font-size: 1rem; }
+      .concept-text span { font-size: 0.66rem; }
+      .time-card { min-height: 3.3rem; padding: 0.45rem; }
+      .time-card b { font-size: 1rem; }
+      .time-card span { font-size: 0.68rem; }
+      .role { min-height: 2rem; font-size: 0.78rem; }
+      .task { min-height: 2.8rem; font-size: 0.82rem; padding: 0.45rem; }
+      .task b { width: 1.65rem; height: 1.65rem; font-size: 0.68rem; }
+      .rocket-art { width: 4.5rem; bottom: 4.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck-shell">
+    <div class="deck" id="deck" aria-live="polite">
+      <section class="slide dark stars active">
+        <header class="top">
+          <div class="eyebrow">电影导入课</div>
+          <div class="page-num">01 / 15</div>
+        </header>
+        <div class="main">
+          <div>
+            <h1>从电影《钱学森》走近“两弹一星”精神</h1>
+            <p class="lead">一位科学家的选择，一代人的信念</p>
+            <div class="fact-row">
+              <span class="fact-chip">25-35分钟</span>
+              <span class="fact-chip">观影前导入</span>
+              <span class="fact-chip">小学生课堂</span>
+            </div>
+          </div>
+          <figure class="photo-frame hero">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Tsien_Hsue-shen.jpg" alt="钱学森照片" />
+            <figcaption class="photo-caption">钱学森照片。今天先从真实人物出发，再走进电影故事。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="top">
+          <div class="eyebrow">先认识电影</div>
+          <div class="page-num">02 / 15</div>
+        </header>
+        <div class="main reverse">
+          <figure class="photo-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Qian_Xuesen_in_the_US.jpg" alt="年轻时的钱学森" />
+            <figcaption class="photo-caption">1930年代的钱学森。电影从求学、归国、投身科研讲起。</figcaption>
+          </figure>
+          <div>
+            <h2>这不是普通英雄电影。</h2>
+            <p class="lead">它讲知识怎样变成责任。</p>
+            <div class="fact-row">
+              <span class="fact-chip">2012年上映</span>
+              <span class="fact-chip">传记电影</span>
+              <span class="fact-chip">看选择，不只看成功</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide greenish">
+        <header class="top">
+          <div class="eyebrow">人物名片</div>
+          <div class="page-num">03 / 15</div>
+        </header>
+        <div class="main">
+          <div>
+            <h2>钱学森是谁？</h2>
+            <p class="lead">中国航天事业的重要奠基人。</p>
+            <div class="fact-row">
+              <span class="fact-chip">火箭</span>
+              <span class="fact-chip">导弹</span>
+              <span class="fact-chip">航天器</span>
+              <span class="fact-chip">技术领导</span>
+            </div>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Tsien_Hsue-shen.jpg" alt="钱学森肖像" />
+            <figcaption class="photo-caption">他长期参与火箭、导弹和航天器研制的技术领导工作。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="top">
+          <div class="eyebrow">时间线 1911-1935</div>
+          <div class="page-num">04 / 15</div>
+        </header>
+        <div class="main reverse">
+          <figure class="photo-frame contain">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Qian_Xuesen_in_the_US.jpg" alt="钱学森青年时期照片" />
+            <figcaption class="photo-caption">青年钱学森。1935年，他赴美国学习深造。</figcaption>
+          </figure>
+          <div>
+            <h2>少年求知，走向远方。</h2>
+            <p class="lead">小时候的努力，会长成未来的本领。</p>
+            <div class="fact-row">
+              <span class="fact-chip">1911年出生</span>
+              <span class="fact-chip">认真学习</span>
+              <span class="fact-chip">1935年赴美</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide greenish">
+        <header class="top">
+          <div class="eyebrow">时间线 1935-1950</div>
+          <div class="page-num">05 / 15</div>
+        </header>
+        <div class="main">
+          <div>
+            <h2>在世界前沿练本领。</h2>
+            <p class="lead">本领越大，选择越重要。</p>
+            <div class="fact-row">
+              <span class="fact-chip">海外学习</span>
+              <span class="fact-chip">研究航空火箭</span>
+              <span class="fact-chip">成为优秀科学家</span>
+            </div>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Left-right_Ludwig_Prandtl%2C_Theodore_Von_Karman%2C_Tsien_Hsue-sen.jpg" alt="钱学森与科学家合影" />
+            <figcaption class="photo-caption">钱学森与普朗特、冯·卡门等科学家合影，约1945年。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="top">
+          <div class="eyebrow">时间线 1950-1955</div>
+          <div class="page-num">06 / 15</div>
+        </header>
+        <div class="main reverse">
+          <div class="image-pair">
+            <figure class="photo-frame">
+              <span class="mini-photo-title">1950</span>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Hsue-shen_Tsien_at_his_deportation_hearing_%28cropped%29.jpg" alt="钱学森1950年听证照片" />
+              <figcaption class="photo-caption">1950年，钱学森在美国参加听证。</figcaption>
+            </figure>
+            <figure class="photo-frame">
+              <span class="mini-photo-title">1955</span>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Letter_from_US_gov_to_Qian_Xuesen%2C_allowing_him_to_leave_the_US.JPG" alt="允许钱学森离美的信件" />
+              <figcaption class="photo-caption">1955年，美国政府允许他离境的信件。</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h2>想回家，却被拦住。</h2>
+            <p class="lead">爱国有时是很难的选择。</p>
+            <div class="fact-row">
+              <span class="fact-chip">1950年起争取回国</span>
+              <span class="fact-chip">经历阻碍</span>
+              <span class="fact-chip">没有放弃</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide greenish">
+        <header class="top">
+          <div class="eyebrow">时间线 1955</div>
+          <div class="page-num">07 / 15</div>
+        </header>
+        <div class="main">
+          <div>
+            <h2>一家人踏上回家的船。</h2>
+            <p class="lead">回国，不只是地点变化，也是人生选择。</p>
+            <div class="fact-row">
+              <span class="fact-chip">1955年回到祖国</span>
+              <span class="fact-chip">带回知识</span>
+              <span class="fact-chip">重新出发</span>
+            </div>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Hsue-shen_Tsien_with_his_family_onboard_SS_President_Cleveland.jpg" alt="钱学森一家在轮船上" />
+            <figcaption class="photo-caption">1955年，钱学森一家乘“克利夫兰总统号”轮船回国。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="top">
+          <div class="eyebrow">1955以后</div>
+          <div class="page-num">08 / 15</div>
+        </header>
+        <div class="main reverse">
+          <figure class="photo-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Long_March_1_rocket.jpg" alt="长征一号火箭" />
+            <figcaption class="photo-caption">长征一号火箭。航天事业需要长期积累与团队协作。</figcaption>
+          </figure>
+          <div>
+            <h2>没有条件，就创造条件。</h2>
+            <p class="lead">1958年后，他长期参与技术领导工作。</p>
+            <div class="fact-row">
+              <span class="fact-chip">火箭研制</span>
+              <span class="fact-chip">导弹技术</span>
+              <span class="fact-chip">航天器探索</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide greenish">
+        <header class="top">
+          <div class="eyebrow">必须听懂的概念</div>
+          <div class="page-num">09 / 15</div>
+        </header>
+        <div class="main center">
+          <div>
+            <h2>什么是“两弹一星”？</h2>
+            <div class="concept-grid">
+              <article class="concept-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Chinese_nuclear_bomb_-_A2923.jpg" alt="原子弹相关展品" />
+                <div class="concept-text"><b>原子弹</b><span>“两弹”之一，尖端国防科技。</span></div>
+              </article>
+              <article class="concept-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Chinese_nuclear_bomb_-_A2923.jpg" alt="氢弹相关展品" />
+                <div class="concept-text"><b>氢弹</b><span>“两弹”之一，更复杂的突破。</span></div>
+              </article>
+              <article class="concept-card contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/DFH-1_Satellite.jpg" alt="东方红一号卫星" />
+                <div class="concept-text"><b>人造卫星</b><span>“一星”，送入太空的中国卫星。</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="top">
+          <div class="eyebrow">历史地图</div>
+          <div class="page-num">10 / 15</div>
+        </header>
+        <div class="main center">
+          <div>
+            <h2>把电影放进时间线。</h2>
+            <div class="timeline">
+              <div class="time-card"><b>1911</b><span>钱学森出生</span></div>
+              <div class="time-card"><b>1935</b><span>赴美学习</span></div>
+              <div class="time-card"><b>1950</b><span>争取回国</span></div>
+              <div class="time-card"><b>1955</b><span>回到祖国</span></div>
+              <div class="time-card"><b>1970</b><span>东方红一号升空</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide greenish">
+        <header class="top">
+          <div class="eyebrow">精神之一</div>
+          <div class="page-num">11 / 15</div>
+        </header>
+        <div class="main">
+          <div>
+            <h2>热爱祖国，无私奉献</h2>
+            <p class="lead">把本领用在国家和人民需要处。</p>
+            <div class="fact-row">
+              <span class="fact-chip">不是口号</span>
+              <span class="fact-chip">是选择</span>
+              <span class="fact-chip">也是行动</span>
+            </div>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Hsue-shen_Tsien_with_his_family_onboard_SS_President_Cleveland.jpg" alt="钱学森归国照片" />
+            <figcaption class="photo-caption">回国这一步，连接了个人理想与国家需要。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="top">
+          <div class="eyebrow">精神之二</div>
+          <div class="page-num">12 / 15</div>
+        </header>
+        <div class="main reverse">
+          <figure class="photo-frame contain">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Long_March_1_rocket.jpg" alt="长征一号火箭展品" />
+            <figcaption class="photo-caption">从设计、计算到试验，火箭不是一次就能成功的。</figcaption>
+          </figure>
+          <div>
+            <h2>自力更生，艰苦奋斗</h2>
+            <p class="lead">没有现成答案，就反复试验。</p>
+            <div class="fact-row">
+              <span class="fact-chip">想办法</span>
+              <span class="fact-chip">做实验</span>
+              <span class="fact-chip">失败后再改</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide greenish">
+        <header class="top">
+          <div class="eyebrow">精神之三</div>
+          <div class="page-num">13 / 15</div>
+        </header>
+        <div class="main">
+          <div>
+            <h2>大力协同，勇于登攀</h2>
+            <p class="lead">大事业，需要很多人一起完成。</p>
+            <div class="role-grid">
+              <div class="role">科学家</div>
+              <div class="role">工程师</div>
+              <div class="role">计算员</div>
+              <div class="role">工人</div>
+              <div class="role">后勤人员</div>
+              <div class="role">每个岗位</div>
+            </div>
+          </div>
+          <figure class="photo-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/The_Launch_of_Long_March_3B_Rocket.jpg" alt="长征火箭发射" />
+            <figcaption class="photo-caption">火箭发射背后，是庞大团队的密切配合。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="top">
+          <div class="eyebrow">观影任务卡</div>
+          <div class="page-num">14 / 15</div>
+        </header>
+        <div class="main center">
+          <div>
+            <h2>看电影时，找三个答案。</h2>
+            <div class="task-list">
+              <div class="task"><b>1</b><span>钱学森遇到了哪些困难？</span></div>
+              <div class="task"><b>2</b><span>他为什么坚持回国？</span></div>
+              <div class="task"><b>3</b><span>哪个画面体现“两弹一星”精神？</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide dark stars">
+        <header class="top">
+          <div class="eyebrow">带着问题出发</div>
+          <div class="page-num">15 / 15</div>
+        </header>
+        <div class="main">
+          <div>
+            <h2 style="color:#fff8e4;max-width:14ch;">把梦想写在星空里，把本领用在祖国需要的地方。</h2>
+            <p class="lead">认真学习，是我们今天能做到的报国方式。</p>
+            <div class="fact-row">
+              <span class="fact-chip">看选择</span>
+              <span class="fact-chip">看困难</span>
+              <span class="fact-chip">看合作</span>
+            </div>
+          </div>
+          <figure class="photo-frame hero contain">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/DFH-1_Satellite.jpg" alt="东方红一号卫星" />
+            <figcaption class="photo-caption">1970年，东方红一号发射成功，中国人造卫星进入太空。</figcaption>
+          </figure>
+        </div>
+        <svg class="rocket-art" viewBox="0 0 120 220" aria-hidden="true">
+          <path d="M60 6C34 28 23 67 22 116h76C97 67 86 28 60 6Z" fill="#fff4dc"/>
+          <path d="M35 115 15 157v28l36-20v-50Z" fill="#4fc3cf"/>
+          <path d="M85 115v50l36 20v-28l-20-42Z" fill="#4fc3cf"/>
+          <circle cx="60" cy="72" r="20" fill="#2264a3"/>
+          <circle cx="60" cy="72" r="11" fill="#dff8ff"/>
+          <path d="M42 116h36v40H42z" fill="#e96f3d"/>
+          <path d="M49 156h22l-11 55Z" fill="#f5b642"/>
+        </svg>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const deck = document.getElementById("deck");
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      const page = current + 1;
+      history.replaceState(null, "", `#slide-${page}`);
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+    async function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        await deck.requestFullscreen?.();
+      } else {
+        await document.exitFullscreen?.();
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (["ArrowRight", "PageDown", " ", "Enter"].includes(event.key)) {
+        event.preventDefault();
+        nextSlide();
+      }
+      if (["ArrowLeft", "PageUp", "Backspace"].includes(event.key)) {
+        event.preventDefault();
+        prevSlide();
+      }
+      if (event.key === "Home") showSlide(0);
+      if (event.key === "End") showSlide(slides.length - 1);
+      if (event.key.toLowerCase() === "f") toggleFullscreen();
+    });
+
+    let startX = 0;
+    deck.addEventListener("touchstart", (event) => {
+      startX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    deck.addEventListener("touchend", (event) => {
+      const delta = event.changedTouches[0].clientX - startX;
+      if (Math.abs(delta) > 42) delta < 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+
+    const match = location.hash.match(/slide-(\d+)/);
+    showSlide(match ? Number(match[1]) - 1 : 0);
+  </script>
+</body>
+</html>
